@@ -74,6 +74,7 @@ function EditBrand({ brand }: { brand: RoasterSummary }) {
             value={website}
             onChange={(e) => setWebsite(e.target.value)}
             inputMode="url"
+            placeholder="Ej: cafecaribe.cl o @marca"
             autoComplete="off"
             autoCapitalize="none"
           />

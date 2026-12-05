@@ -55,7 +55,7 @@ function BrandDetail({ brand }: { brand: RoasterSummary }) {
         {place && <p className="text-lg text-muted-foreground">{place}</p>}
         {brand.website && (
           <a
-            href={/^https?:\/\//.test(brand.website) ? brand.website : `https://${brand.website}`}
+            href={websiteUrl(brand.website)}
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-1 self-start text-sm underline underline-offset-4"
@@ -106,6 +106,13 @@ function BrandDetail({ brand }: { brand: RoasterSummary }) {
       </div>
     </article>
   )
+}
+
+/** "cafecaribe.cl" → https://cafecaribe.cl; "@marca" → its Instagram. */
+function websiteUrl(value: string) {
+  const v = value.trim()
+  if (v.startsWith('@')) return `https://instagram.com/${v.slice(1)}`
+  return /^https?:\/\//.test(v) ? v : `https://${v}`
 }
 
 function Stat({ label, value }: { label: string; value: ReactNode }) {
