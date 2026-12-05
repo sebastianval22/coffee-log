@@ -31,7 +31,7 @@ export function BrandDetailPage() {
 
 function BrandDetail({ brand }: { brand: RoasterSummary }) {
   const { data: bags, isPending } = useRoasterBags(brand.id!)
-  const place = [brand.city, brand.country].filter(Boolean).join(', ')
+  const place = brand.country
 
   // One entry per coffee: its bags, latest first.
   const coffees = useMemo(() => {

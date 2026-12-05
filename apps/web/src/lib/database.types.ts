@@ -131,6 +131,9 @@ export type Database = {
           drink: Database["public"]["Enums"]["method_t"];
           flavor_tags: string[];
           id: string;
+          latitude: number | null;
+          location_accuracy_m: number | null;
+          longitude: number | null;
           notes: string | null;
           origin_country: string | null;
           photo_path: string;
@@ -151,6 +154,9 @@ export type Database = {
           drink: Database["public"]["Enums"]["method_t"];
           flavor_tags?: string[];
           id?: string;
+          latitude?: number | null;
+          location_accuracy_m?: number | null;
+          longitude?: number | null;
           notes?: string | null;
           origin_country?: string | null;
           photo_path: string;
@@ -170,6 +176,9 @@ export type Database = {
           drink?: Database["public"]["Enums"]["method_t"];
           flavor_tags?: string[];
           id?: string;
+          latitude?: number | null;
+          location_accuracy_m?: number | null;
+          longitude?: number | null;
           notes?: string | null;
           origin_country?: string | null;
           photo_path?: string;
@@ -382,6 +391,9 @@ export type Database = {
           drink: Database["public"]["Enums"]["method_t"] | null;
           flavor_tags: string[] | null;
           id: string | null;
+          latitude: number | null;
+          location_accuracy_m: number | null;
+          longitude: number | null;
           notes: string | null;
           origin_country: string | null;
           photo_path: string | null;
@@ -506,6 +518,9 @@ export type Database = {
           drink: Database["public"]["Enums"]["method_t"] | null;
           flavor_tags: string[] | null;
           id: string | null;
+          latitude: number | null;
+          location_accuracy_m: number | null;
+          longitude: number | null;
           notes: string | null;
           origin_country: string | null;
           photo_path: string | null;

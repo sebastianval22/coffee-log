@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useCafes, useFindOrCreateCafe } from '@/features/cafes/api'
 import { useFindOrCreateRoaster, useRoasters } from '@/features/roasters/api'
+import { LocationField } from '@/features/map/LocationField'
 import { useFlavorTagSuggestions } from '@/features/tags/api'
 import type { ProcessedPhoto } from '@/lib/image'
 import { METHOD_LABELS, ORIGIN_COUNTRIES, PROCESS_LABELS } from '@/lib/labels'
@@ -21,10 +22,12 @@ type Props = {
   defaultValues: VisitFormValues
   storedPhotoPath?: string
   submitLabel: string
+  /** New visits: ask where you are right away. */
+  autoLocate?: boolean
   onSubmit: (fields: VisitFields, photo: ProcessedPhoto | null) => Promise<void>
 }
 
-export function VisitForm({ defaultValues, storedPhotoPath, submitLabel, onSubmit }: Props) {
+export function VisitForm({ defaultValues, storedPhotoPath, submitLabel, autoLocate, onSubmit }: Props) {
   const [photo, setPhoto] = useState<ProcessedPhoto | null>(null)
   const [photoError, setPhotoError] = useState<string>()
   const cafes = useCafes()
@@ -79,6 +82,14 @@ export function VisitForm({ defaultValues, storedPhotoPath, submitLabel, onSubmi
         />
       </Field>
 
+      <Field label="Ubicación">
+        <Controller
+          control={control}
+          name="location"
+          render={({ field }) => <LocationField value={field.value} onChange={field.onChange} autoLocate={autoLocate} />}
+        />
+      </Field>
+
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Qué tomaste" htmlFor="drink" error={errors.drink?.message}>
           <NativeSelect id="drink" options={METHOD_LABELS} {...register('drink')} />
@@ -125,7 +136,7 @@ export function VisitForm({ defaultValues, storedPhotoPath, submitLabel, onSubmi
             render={({ field }) => (
               <CreatableCombobox
                 id="roaster"
-                items={(roasters.data ?? []).map((r) => ({ id: r.id, label: r.name, detail: r.city }))}
+                items={(roasters.data ?? []).map((r) => ({ id: r.id, label: r.name, detail: r.country }))}
                 value={field.value}
                 onChange={field.onChange}
                 onCreate={(name) => findOrCreateRoaster.mutateAsync(name)}
