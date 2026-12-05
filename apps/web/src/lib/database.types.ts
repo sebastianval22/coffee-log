@@ -26,6 +26,7 @@ export type Database = {
       bags: {
         Row: {
           altitude_m: number | null;
+          coffee_id: string;
           created_at: string;
           farm: string | null;
           finish_prompt_snoozed_until: string | null;
@@ -53,6 +54,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           altitude_m?: number | null;
+          coffee_id: string;
           created_at?: string;
           farm?: string | null;
           finish_prompt_snoozed_until?: string | null;
@@ -79,6 +81,7 @@ export type Database = {
         };
         Update: {
           altitude_m?: number | null;
+          coffee_id?: string;
           created_at?: string;
           farm?: string | null;
           finish_prompt_snoozed_until?: string | null;
@@ -104,6 +107,13 @@ export type Database = {
           would_buy_again?: boolean | null;
         };
         Relationships: [
+          {
+            foreignKeyName: "bags_roaster_id_user_id_fkey";
+            columns: ["roaster_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "roaster_summary";
+            referencedColumns: ["id", "user_id"];
+          },
           {
             foreignKeyName: "bags_roaster_id_user_id_fkey";
             columns: ["roaster_id", "user_id"];
@@ -178,6 +188,13 @@ export type Database = {
             columns: ["cafe_id", "user_id"];
             isOneToOne: false;
             referencedRelation: "cafes";
+            referencedColumns: ["id", "user_id"];
+          },
+          {
+            foreignKeyName: "cafe_visits_roaster_id_user_id_fkey";
+            columns: ["roaster_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "roaster_summary";
             referencedColumns: ["id", "user_id"];
           },
           {
@@ -308,6 +325,9 @@ export type Database = {
       bag_summary: {
         Row: {
           altitude_m: number | null;
+          coffee_bag_count: number | null;
+          coffee_bag_number: number | null;
+          coffee_id: string | null;
           created_at: string | null;
           cup_count: number | null;
           farm: string | null;
@@ -336,6 +356,13 @@ export type Database = {
         };
         ComputedFields: never;
         Relationships: [
+          {
+            foreignKeyName: "bags_roaster_id_user_id_fkey";
+            columns: ["roaster_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "roaster_summary";
+            referencedColumns: ["id", "user_id"];
+          },
           {
             foreignKeyName: "bags_roaster_id_user_id_fkey";
             columns: ["roaster_id", "user_id"];
@@ -379,6 +406,13 @@ export type Database = {
             foreignKeyName: "cafe_visits_roaster_id_user_id_fkey";
             columns: ["roaster_id", "user_id"];
             isOneToOne: false;
+            referencedRelation: "roaster_summary";
+            referencedColumns: ["id", "user_id"];
+          },
+          {
+            foreignKeyName: "cafe_visits_roaster_id_user_id_fkey";
+            columns: ["roaster_id", "user_id"];
+            isOneToOne: false;
             referencedRelation: "roasters";
             referencedColumns: ["id", "user_id"];
           },
@@ -400,6 +434,24 @@ export type Database = {
         ComputedFields: never;
         Relationships: [];
       };
+      roaster_summary: {
+        Row: {
+          avg_rating: number | null;
+          bag_count: number | null;
+          city: string | null;
+          coffee_count: number | null;
+          country: string | null;
+          created_at: string | null;
+          id: string | null;
+          last_opened_at: string | null;
+          name: string | null;
+          user_id: string | null;
+          visit_count: number | null;
+          website: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
     };
     Functions: {
       normalize_name: { Args: { value: string }; Returns: string };
@@ -407,6 +459,9 @@ export type Database = {
         Args: { q: string };
         Returns: {
           altitude_m: number | null;
+          coffee_bag_count: number | null;
+          coffee_bag_number: number | null;
+          coffee_id: string | null;
           created_at: string | null;
           cup_count: number | null;
           farm: string | null;

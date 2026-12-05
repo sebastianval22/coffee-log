@@ -21,9 +21,12 @@ export function EditBagPage() {
         defaultValues={bagToValues(bag)}
         storedPhotoPath={bag.photo_path!}
         submitLabel="Guardar cambios"
+        bag={{ id, coffeeId: bag.coffee_id! }}
         onSubmit={async (fields, photo) => {
           try {
-            await updateBag.mutateAsync({ fields, photo, currentPhotoPath: bag.photo_path! })
+            // Not another bag of anything: the bag is its own coffee again.
+            const update = { ...fields, coffee_id: fields.coffee_id ?? id }
+            await updateBag.mutateAsync({ fields: update, photo, currentPhotoPath: bag.photo_path! })
             toast.success('Cambios guardados')
             navigate(`/bags/${id}`, { replace: true })
           } catch (e) {

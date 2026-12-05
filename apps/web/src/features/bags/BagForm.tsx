@@ -15,15 +15,18 @@ import { ORIGIN_COUNTRIES, PROCESS_LABELS, ROAST_LABELS } from '@/lib/labels'
 import { useFlavorTagSuggestions } from '@/features/tags/api'
 import type { BagFields } from './api'
 import { bagFormSchema, valuesToFields, type BagFormValues } from './bagFormValues'
+import { SameCoffeeHint } from './SameCoffeeHint'
 
 type Props = {
   defaultValues: BagFormValues
   storedPhotoPath?: string
   submitLabel: string
+  /** When editing: the bag itself, so it isn't suggested as its own match. */
+  bag?: { id: string; coffeeId: string }
   onSubmit: (fields: BagFields, photo: ProcessedPhoto | null) => Promise<void>
 }
 
-export function BagForm({ defaultValues, storedPhotoPath, submitLabel, onSubmit }: Props) {
+export function BagForm({ defaultValues, storedPhotoPath, submitLabel, bag, onSubmit }: Props) {
   const [photo, setPhoto] = useState<ProcessedPhoto | null>(null)
   const [photoError, setPhotoError] = useState<string>()
   const roasters = useRoasters()
@@ -64,7 +67,7 @@ export function BagForm({ defaultValues, storedPhotoPath, submitLabel, onSubmit 
         <Input id="name" placeholder="Ej: Yirgacheffe Konga" autoComplete="off" {...register('name')} />
       </Field>
 
-      <Field label="Tostador" htmlFor="roaster">
+      <Field label="Marca" htmlFor="roaster">
         <Controller
           control={control}
           name="roasterId"
@@ -75,8 +78,8 @@ export function BagForm({ defaultValues, storedPhotoPath, submitLabel, onSubmit 
               value={field.value}
               onChange={field.onChange}
               onCreate={(name) => findOrCreateRoaster.mutateAsync(name)}
-              placeholder="Elegir o crear tostador"
-              searchPlaceholder="Buscar tostador…"
+              placeholder="Elegir o crear marca"
+              searchPlaceholder="Buscar marca…"
             />
           )}
         />
@@ -101,6 +104,8 @@ export function BagForm({ defaultValues, storedPhotoPath, submitLabel, onSubmit 
           <NativeSelect id="roastLevel" options={ROAST_LABELS} {...register('roastLevel')} />
         </Field>
       </div>
+
+      <SameCoffeeHint form={form} ownBagId={bag?.id} ownCoffeeId={bag?.coffeeId} />
 
       <Section title="Más detalles">
         <Field label="Finca" htmlFor="farm">

@@ -3,12 +3,12 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { RatingStars } from '@/components/RatingInput'
 import { StoredPhoto } from '@/components/StoredPhoto'
-import { Tabs } from '@/components/Tabs'
 import { Button } from '@/components/ui/button'
 import { FilterBar } from '@/features/search/FilterBar'
 import { activeFilterCount, useUrlFilters } from '@/features/search/filters'
 import { cn } from '@/lib/utils'
 import { useBagSearch, type BagSummary } from './api'
+import { CafesTabs } from './CafesTabs'
 
 export function BagsPage() {
   const { filters, params, update, clear } = useUrlFilters(['tab'])
@@ -20,13 +20,13 @@ export function BagsPage() {
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Cafés</h1>
-        <Tabs
+        <CafesTabs
           value={onlyOpen ? 'open' : 'all'}
-          onChange={(tab) => update({ tab: tab === 'open' ? 'open' : undefined })}
-          options={[
-            ['all', 'Todas'],
-            ['open', 'Abiertas'],
-          ]}
+          onChange={(tab) => {
+            if (tab === 'brands') return false
+            update({ tab: tab === 'open' ? 'open' : undefined }) // keeps the search and filters
+            return true
+          }}
         />
       </div>
 
@@ -34,7 +34,7 @@ export function BagsPage() {
         filters={filters}
         onChange={update}
         onClear={clear}
-        placeholder="Buscar por nombre, tostador, origen…"
+        placeholder="Buscar por nombre, marca, origen…"
         dateLabel="Abierta"
         showRoast
       />
@@ -99,6 +99,11 @@ function BagCard({ bag }: { bag: BagSummary }) {
         {!bag.finished_at && (
           <span className="absolute top-2 left-2 rounded-full bg-background/90 px-2 py-0.5 text-xs font-medium">
             Abierta
+          </span>
+        )}
+        {bag.coffee_bag_count! > 1 && (
+          <span className="absolute right-2 bottom-2 rounded-full bg-background/90 px-2 py-0.5 text-xs font-medium">
+            Bolsa {bag.coffee_bag_number}/{bag.coffee_bag_count}
           </span>
         )}
       </div>

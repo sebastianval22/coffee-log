@@ -34,7 +34,7 @@ function VisitDetail({ visit }: { visit: VisitSummary }) {
   const deleteVisit = useDeleteVisit()
   const facts: [string, ReactNode][] = [
     ['Café', visit.coffee_name],
-    ['Tostador', visit.roaster_name],
+    ['Marca', visit.roaster_name],
     ['Origen', visit.origin_country],
     ['Proceso', visit.process && PROCESS_LABELS[visit.process]],
   ]

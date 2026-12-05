@@ -4,6 +4,8 @@ import { blankToNull, toLocalInputValue } from '@/lib/text'
 import type { BagFields, BagSummary } from './api'
 
 export const bagFormSchema = z.object({
+  /** The coffee this bag is another bag of (its coffee_id), or null for a coffee of its own. */
+  coffeeId: z.string().nullable(),
   name: z.string().trim().min(1, 'Ponle un nombre'),
   roasterId: z.string().nullable(),
   originCountry: z.string(),
@@ -28,6 +30,7 @@ export type BagFormValues = z.infer<typeof bagFormSchema>
 
 export function emptyBagValues(): BagFormValues {
   return {
+    coffeeId: null,
     name: '',
     roasterId: null,
     originCountry: '',
@@ -48,6 +51,7 @@ export function emptyBagValues(): BagFormValues {
 
 export function bagToValues(bag: BagSummary): BagFormValues {
   return {
+    coffeeId: bag.coffee_id === bag.id ? null : bag.coffee_id,
     name: bag.name ?? '',
     roasterId: bag.roaster_id,
     originCountry: bag.origin_country ?? '',
@@ -66,8 +70,34 @@ export function bagToValues(bag: BagSummary): BagFormValues {
   }
 }
 
+/** A new bag of the same coffee: what the package says, but no dates or opinion yet. */
+export function anotherBagValues(bag: BagSummary): BagFormValues {
+  return {
+    ...emptyBagValues(),
+    ...copyCoffeeDetails(bag),
+    coffeeId: bag.coffee_id,
+    name: bag.name ?? '',
+  }
+}
+
+/** The package details of a bag, as form values (for filling a new bag of the same coffee). */
+export function copyCoffeeDetails(bag: BagSummary) {
+  return {
+    roasterId: bag.roaster_id,
+    originCountry: bag.origin_country ?? '',
+    originRegion: bag.origin_region ?? '',
+    farm: bag.farm ?? '',
+    varieties: bag.varieties ?? [],
+    process: bag.process ?? '',
+    roastLevel: bag.roast_level ?? '',
+    altitude: bag.altitude_m?.toString() ?? '',
+    labelNotes: bag.label_notes ?? [],
+  } satisfies Partial<BagFormValues>
+}
+
 export function valuesToFields(v: BagFormValues): BagFields {
   return {
+    coffee_id: v.coffeeId ?? undefined,
     name: v.name.trim(),
     roaster_id: v.roasterId,
     origin_country: blankToNull(v.originCountry),

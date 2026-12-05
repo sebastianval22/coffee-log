@@ -1,14 +1,43 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { Tables, TablesUpdate } from '@/lib/database.types'
 import { supabase } from '@/lib/supabase'
 import { normalizeName } from '@/lib/text'
 
+// Brands ("marcas") are stored as roasters.
+export type RoasterSummary = Tables<'roaster_summary'>
+
 const roastersKey = ['roasters'] as const
+const summariesKey = [...roastersKey, 'summary'] as const
+const detailKey = (id: string) => [...roastersKey, 'detail', id] as const
 
 export function useRoasters() {
   return useQuery({
     queryKey: roastersKey,
     queryFn: async () => {
       const { data, error } = await supabase.from('roasters').select('id, name, city').order('name')
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+/** Every brand with its counts, alphabetical. */
+export function useRoasterSummaries() {
+  return useQuery({
+    queryKey: summariesKey,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('roaster_summary').select('*').order('name')
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useRoaster(id: string) {
+  return useQuery({
+    queryKey: detailKey(id),
+    queryFn: async () => {
+      const { data, error } = await supabase.from('roaster_summary').select('*').eq('id', id).maybeSingle()
       if (error) throw error
       return data
     },
@@ -39,5 +68,44 @@ export function useFindOrCreateRoaster() {
       return data.id
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: roastersKey }),
+  })
+}
+
+export function useUpdateRoaster(id: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (fields: TablesUpdate<'roasters'>) => {
+      const { error } = await supabase.from('roasters').update(fields).eq('id', id)
+      if (error?.code === '23505') throw new Error('Ya tienes otra marca con ese nombre.')
+      if (error) throw error
+    },
+    // Bags and visits show the brand's name.
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: roastersKey }),
+        queryClient.invalidateQueries({ queryKey: ['bags'] }),
+        queryClient.invalidateQueries({ queryKey: ['visits'] }),
+        queryClient.invalidateQueries({ queryKey: ['history'] }),
+      ]),
+  })
+}
+
+/** Deletes a brand. Its bags and visits stay, without a brand. */
+export function useDeleteRoaster() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from('roasters').delete().eq('id', id)
+      if (error) throw error
+    },
+    onSuccess: (_data, id) => {
+      queryClient.removeQueries({ queryKey: detailKey(id) })
+      return Promise.all([
+        queryClient.invalidateQueries({ queryKey: roastersKey }),
+        queryClient.invalidateQueries({ queryKey: ['bags'] }),
+        queryClient.invalidateQueries({ queryKey: ['visits'] }),
+        queryClient.invalidateQueries({ queryKey: ['history'] }),
+      ])
+    },
   })
 }

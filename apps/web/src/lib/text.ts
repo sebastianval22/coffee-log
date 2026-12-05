@@ -26,3 +26,8 @@ const dateFormat = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'sh
 export function formatDate(date: Date | string) {
   return dateFormat.format(new Date(date))
 }
+
+/** An average rating, rounded to what the stars can draw (halves). */
+export function roundToHalf(value: number) {
+  return Math.round(value * 2) / 2
+}
