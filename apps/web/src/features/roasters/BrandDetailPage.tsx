@@ -10,7 +10,6 @@ import { useRoasterBags, type BagSummary } from '@/features/bags/api'
 import { errorMessage } from '@/lib/errors'
 import { formatDate, roundToHalf } from '@/lib/text'
 import { useDeleteRoaster, useRoaster, type RoasterSummary } from './api'
-import { EditBrandDialog } from './BrandDialog'
 
 export function BrandDetailPage() {
   const { id = '' } = useParams()
@@ -98,14 +97,11 @@ function BrandDetail({ brand }: { brand: RoasterSummary }) {
       </section>
 
       <div className="flex gap-2">
-        <EditBrandDialog
-          brand={brand}
-          trigger={
-            <Button variant="outline" className="flex-1">
-              <Pencil /> Editar
-            </Button>
-          }
-        />
+        <Button asChild variant="outline" className="flex-1">
+          <Link to={`/bags/brands/${brand.id}/edit`}>
+            <Pencil /> Editar
+          </Link>
+        </Button>
         <DeleteBrandButton brand={brand} />
       </div>
     </article>
