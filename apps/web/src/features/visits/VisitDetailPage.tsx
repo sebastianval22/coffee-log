@@ -1,4 +1,4 @@
-import { ArrowLeft, Pencil } from 'lucide-react'
+import { ArrowLeft, Globe2, Pencil } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
@@ -66,6 +66,14 @@ function VisitDetail({ visit }: { visit: VisitSummary }) {
               {visit.cafe_city && ` · ${visit.cafe_city}`}
             </p>
             <p className="text-sm text-muted-foreground">{formatDate(visit.visited_at!)}</p>
+            {visit.latitude !== null && (
+              <Link
+                to={`/visits/map?cafe=${visit.cafe_id}`}
+                className="mt-1 inline-flex items-center gap-1.5 self-start rounded-full bg-[#0d0e14] px-3 py-1.5 text-xs font-medium text-[#ffd28a] shadow-[0_0_12px_rgba(255,159,67,0.45)]"
+              >
+                <Globe2 className="size-3.5" /> Ver en el mapa
+              </Link>
+            )}
           </header>
 
           <Verdict rating={visit.rating} tags={visit.flavor_tags} notes={visit.notes} />

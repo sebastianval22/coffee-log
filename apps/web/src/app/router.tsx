@@ -7,6 +7,7 @@ import { EditBagPage } from '@/features/bags/EditBagPage'
 import { NewBagPage } from '@/features/bags/NewBagPage'
 import { PickCoffeeAgainPage } from '@/features/bags/PickCoffeeAgainPage'
 import { HomePage } from '@/features/home/HomePage'
+import { LazyCafeMapPage } from '@/features/map/LazyCafeMapPage'
 import { BrandDetailPage } from '@/features/roasters/BrandDetailPage'
 import { BrandsPage } from '@/features/roasters/BrandsPage'
 import { EditBrandPage } from '@/features/roasters/EditBrandPage'
@@ -24,6 +25,10 @@ export const router = createBrowserRouter([
   {
     element: <RequireAuth />,
     children: [
+      {
+        path: 'visits/map',
+        element: <LazyCafeMapPage />,
+      },
       {
         element: <AppLayout />,
         children: [

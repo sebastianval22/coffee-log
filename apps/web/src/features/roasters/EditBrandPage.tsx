@@ -26,7 +26,6 @@ function EditBrand({ brand }: { brand: RoasterSummary }) {
   const updateRoaster = useUpdateRoaster(brand.id!)
   const [name, setName] = useState(brand.name ?? '')
   const [country, setCountry] = useState(brand.country ?? '')
-  const [city, setCity] = useState(brand.city ?? '')
   const [website, setWebsite] = useState(brand.website ?? '')
 
   async function submit(event: FormEvent) {
@@ -36,7 +35,6 @@ function EditBrand({ brand }: { brand: RoasterSummary }) {
       await updateRoaster.mutateAsync({
         name: name.trim(),
         country: blankToNull(country),
-        city: blankToNull(city),
         website: blankToNull(website),
       })
       toast.success('Marca guardada')
@@ -56,31 +54,27 @@ function EditBrand({ brand }: { brand: RoasterSummary }) {
         <Field label="Marca" htmlFor="brand" error={name.trim() ? undefined : 'Ponle un nombre'}>
           <Input id="brand" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="País" htmlFor="brand-country">
-            <Input
-              id="brand-country"
-              list="brand-countries"
-              value={country}
-              onChange={(e) => setCountry(e.target.value)}
-              autoComplete="off"
-            />
-            <datalist id="brand-countries">
-              {['Chile', ...ORIGIN_COUNTRIES].map((c) => (
-                <option key={c} value={c} />
-              ))}
-            </datalist>
-          </Field>
-          <Field label="Ciudad" htmlFor="brand-city">
-            <Input id="brand-city" value={city} onChange={(e) => setCity(e.target.value)} autoComplete="off" />
-          </Field>
-        </div>
+        <Field label="País de la marca" htmlFor="brand-country">
+          <Input
+            id="brand-country"
+            list="brand-countries"
+            value={country}
+            onChange={(e) => setCountry(e.target.value)}
+            autoComplete="off"
+          />
+          <datalist id="brand-countries">
+            {['Chile', ...ORIGIN_COUNTRIES].map((c) => (
+              <option key={c} value={c} />
+            ))}
+          </datalist>
+        </Field>
         <Field label="Sitio web o Instagram" htmlFor="brand-website">
           <Input
             id="brand-website"
             value={website}
             onChange={(e) => setWebsite(e.target.value)}
             inputMode="url"
+            placeholder="Ej: cafecaribe.cl o @marca"
             autoComplete="off"
             autoCapitalize="none"
           />

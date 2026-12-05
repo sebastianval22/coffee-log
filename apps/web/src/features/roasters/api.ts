@@ -14,7 +14,7 @@ export function useRoasters() {
   return useQuery({
     queryKey: roastersKey,
     queryFn: async () => {
-      const { data, error } = await supabase.from('roasters').select('id, name, city').order('name')
+      const { data, error } = await supabase.from('roasters').select('id, name, country').order('name')
       if (error) throw error
       return data
     },

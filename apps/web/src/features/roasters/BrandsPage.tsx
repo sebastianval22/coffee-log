@@ -15,7 +15,7 @@ export function BrandsPage() {
   const shown = useMemo(() => {
     const words = normalizeName(q).split(' ').filter(Boolean)
     return (brands ?? []).filter((b) => {
-      const text = normalizeName([b.name, b.city, b.country].join(' '))
+      const text = normalizeName([b.name, b.country].join(' '))
       return words.every((w) => text.includes(w))
     })
   }, [brands, q])
@@ -62,7 +62,7 @@ export function BrandsPage() {
 }
 
 function BrandRow({ brand }: { brand: RoasterSummary }) {
-  const place = [brand.city, brand.country].filter(Boolean).join(', ')
+  const place = brand.country
   const counts = [
     brand.coffee_count === 1 ? '1 café' : `${brand.coffee_count} cafés`,
     brand.bag_count === 1 ? '1 bolsa' : `${brand.bag_count} bolsas`,

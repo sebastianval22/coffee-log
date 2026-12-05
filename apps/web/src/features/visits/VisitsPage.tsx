@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { Globe2, Plus } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { RatingStars } from '@/components/RatingInput'
@@ -21,7 +21,16 @@ export function VisitsPage() {
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Cafeterías</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl font-bold">Cafeterías</h1>
+          <Link
+            to="/visits/map"
+            aria-label="Mi mapa del café"
+            className="flex size-9 items-center justify-center rounded-full bg-[#0d0e14] text-[#ffd28a] shadow-[0_0_14px_rgba(255,159,67,0.55)] ring-1 ring-[#ff9f43]/40 transition active:scale-95"
+          >
+            <Globe2 className="size-[18px]" />
+          </Link>
+        </div>
         <Tabs
           value={grouped ? 'cafe' : 'visits'}
           onChange={(view) => update({ group: view === 'cafe' ? 'cafe' : undefined })}

@@ -15,6 +15,7 @@ export function NewVisitPage() {
       <VisitForm
         defaultValues={emptyVisitValues()}
         submitLabel="Guardar visita"
+        autoLocate
         onSubmit={async (fields, photo) => {
           try {
             const id = await createVisit.mutateAsync({ fields, photo: photo! })

@@ -14,6 +14,8 @@ export const visitFormSchema = z.object({
   roasterId: z.string().nullable(),
   originCountry: z.string(),
   process: z.string(),
+  /** Where you were when you had it; optional. */
+  location: z.object({ latitude: z.number(), longitude: z.number(), accuracy: z.number().nullable() }).nullable(),
 })
 
 export type VisitFormValues = z.infer<typeof visitFormSchema>
@@ -30,6 +32,7 @@ export function emptyVisitValues(): VisitFormValues {
     roasterId: null,
     originCountry: '',
     process: '',
+    location: null,
   }
 }
 
@@ -45,6 +48,10 @@ export function visitToValues(v: VisitSummary): VisitFormValues {
     roasterId: v.roaster_id,
     originCountry: v.origin_country ?? '',
     process: v.process ?? '',
+    location:
+      v.latitude !== null && v.longitude !== null
+        ? { latitude: v.latitude, longitude: v.longitude, accuracy: v.location_accuracy_m }
+        : null,
   }
 }
 
@@ -60,5 +67,8 @@ export function valuesToFields(v: VisitFormValues): VisitFields {
     roaster_id: v.roasterId,
     origin_country: blankToNull(v.originCountry),
     process: (v.process || null) as Enums<'process_t'> | null,
+    latitude: v.location?.latitude ?? null,
+    longitude: v.location?.longitude ?? null,
+    location_accuracy_m: v.location?.accuracy ?? null,
   }
 }

@@ -98,3 +98,47 @@
     overscroll-behavior: none;
   }
 }
+
+/* ---- Maps ---------------------------------------------------------------------------- */
+
+/* The café map: deep space around the night globe, with a few faint stars. */
+.glow-map {
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 72% 12%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 85% 64%, rgba(255, 220, 180, 0.45), transparent),
+    radial-gradient(1px 1px at 28% 78%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 52% 40%, rgba(255, 255, 255, 0.25), transparent),
+    radial-gradient(1px 1px at 6% 56%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(ellipse at 50% 45%, #140d08 0%, #06070b 60%, #030305 100%);
+}
+.glow-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background: rgba(6, 7, 11, 0.55);
+  color: rgba(235, 225, 210, 0.6);
+}
+.glow-map .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+.glow-map .maplibregl-ctrl-attrib-button {
+  filter: invert(1) opacity(0.6);
+}
+
+/* "You are here" on the café map. */
+.glow-user-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #5ab4ff;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 6px rgba(90, 180, 255, 0.25), 0 0 18px 4px rgba(90, 180, 255, 0.6);
+}
+
+/* The draggable pin in the visit form. */
+.location-pin {
+  width: 26px;
+  height: 34px;
+  cursor: grab;
+  background: no-repeat center / contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 34'%3E%3Cpath d='M13 33s11-11.2 11-20A11 11 0 0 0 2 13c0 8.8 11 20 11 20Z' fill='%236b3f1d' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='13' cy='13' r='4' fill='%23fff'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}

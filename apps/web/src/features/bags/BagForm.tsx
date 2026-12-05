@@ -74,7 +74,7 @@ export function BagForm({ defaultValues, storedPhotoPath, submitLabel, bag, onSu
           render={({ field }) => (
             <CreatableCombobox
               id="roaster"
-              items={(roasters.data ?? []).map((r) => ({ id: r.id, label: r.name, detail: r.city }))}
+              items={(roasters.data ?? []).map((r) => ({ id: r.id, label: r.name, detail: r.country }))}
               value={field.value}
               onChange={field.onChange}
               onCreate={(name) => findOrCreateRoaster.mutateAsync(name)}
