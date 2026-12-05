@@ -10,9 +10,9 @@ select set_config('request.jwt.claims', '{"sub":"aaaaaaaa-0000-0000-0000-0000000
 
 insert into public.roasters (id, name) values ('a0000000-0000-0000-0000-00000000000a', 'Café Altura');
 insert into public.cafes (id, name, city) values ('a0000000-0000-0000-0000-0000000000ca', 'La Ciudad', 'Santiago');
-insert into public.bags (id, name, photo_path, roaster_id, origin_country, process, opened_at) values
+insert into public.bags (id, name, photo_path, roaster_id, origin_countries, process, opened_at) values
   ('a0000000-0000-0000-0000-0000000000ba', 'Yirgacheffe Konga', 'p', 'a0000000-0000-0000-0000-00000000000a',
-   'Etiopía', 'washed', '2026-10-01 08:00+00');
+   '{ET}', 'washed', '2026-10-01 08:00+00');
 insert into public.cafe_visits (cafe_id, drink, photo_path, origin_country) values
   ('a0000000-0000-0000-0000-0000000000ca', 'flat_white', 'p', 'Etiopía');
 

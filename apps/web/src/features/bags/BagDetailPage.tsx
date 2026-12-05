@@ -7,6 +7,7 @@ import { StoredPhoto } from '@/components/StoredPhoto'
 import { Verdict } from '@/components/Verdict'
 import { ConfirmDeleteButton } from '@/components/ConfirmDeleteButton'
 import { Button } from '@/components/ui/button'
+import { countryNames, flag, useCountryIndex } from '@/features/countries/api'
 import { CupsSection } from '@/features/cups/CupsSection'
 import { errorMessage } from '@/lib/errors'
 import { PROCESS_LABELS, ROAST_LABELS } from '@/lib/labels'
@@ -34,9 +35,17 @@ export function BagDetailPage() {
 }
 
 function BagDetail({ bag }: { bag: BagSummary }) {
-  const origin = [bag.origin_region, bag.origin_country].filter(Boolean).join(', ')
+  const countries = useCountryIndex()
+  const origin = (bag.origin_countries ?? []).length > 0 && (
+    <span className="flex flex-col gap-0.5">
+      {bag.origin_region && <span>{bag.origin_region}</span>}
+      <span>
+        {bag.origin_countries!.map((code) => `${flag(code)} ${countryNames([code], countries)}`).join(' · ')}
+      </span>
+    </span>
+  )
   const facts: [string, ReactNode][] = [
-    ['Origen', origin],
+    ['Origen', origin || bag.origin_region],
     ['Finca', bag.farm],
     ['Variedades', bag.varieties?.join(', ')],
     ['Proceso', bag.process && PROCESS_LABELS[bag.process]],

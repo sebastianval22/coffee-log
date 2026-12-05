@@ -19,12 +19,17 @@ import { VisitsPage } from '@/features/visits/VisitsPage'
 import { AppLayout } from './AppLayout'
 import { NewEntryPage } from './NewEntryPage'
 import { NotFoundPage } from './NotFoundPage'
+import { LazyOriginsMapPage } from '@/features/origins/LazyOriginsMapPage'
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
   {
     element: <RequireAuth />,
     children: [
+      {
+        path: 'bags/origins',
+        element: <LazyOriginsMapPage />,
+      },
       {
         path: 'visits/map',
         element: <LazyCafeMapPage />,
