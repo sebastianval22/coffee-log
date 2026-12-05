@@ -9,6 +9,7 @@ import { PickCoffeeAgainPage } from '@/features/bags/PickCoffeeAgainPage'
 import { HomePage } from '@/features/home/HomePage'
 import { BrandDetailPage } from '@/features/roasters/BrandDetailPage'
 import { BrandsPage } from '@/features/roasters/BrandsPage'
+import { EditBrandPage } from '@/features/roasters/EditBrandPage'
 import { SettingsPage } from '@/features/settings/SettingsPage'
 import { EditVisitPage } from '@/features/visits/EditVisitPage'
 import { NewVisitPage } from '@/features/visits/NewVisitPage'
@@ -30,6 +31,7 @@ export const router = createBrowserRouter([
           { path: 'bags', element: <BagsPage /> },
           { path: 'bags/brands', element: <BrandsPage /> },
           { path: 'bags/brands/:id', element: <BrandDetailPage /> },
+          { path: 'bags/brands/:id/edit', element: <EditBrandPage /> },
           { path: 'bags/:id', element: <BagDetailPage /> },
           { path: 'bags/:id/edit', element: <EditBagPage /> },
           { path: 'visits', element: <VisitsPage /> },
