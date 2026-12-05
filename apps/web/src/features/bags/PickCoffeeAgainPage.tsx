@@ -5,12 +5,14 @@ import { RatingStars } from '@/components/RatingInput'
 import { StoredPhoto } from '@/components/StoredPhoto'
 import { Input } from '@/components/ui/input'
 import { formatDate, normalizeName } from '@/lib/text'
+import { countryNames, useCountryIndex } from '@/features/countries/api'
 import { useAllBags } from './api'
 
 /** "Otra bolsa de un café que ya tomé": find the coffee, then open a pre-filled bag of it. */
 export function PickCoffeeAgainPage() {
   const { data: bags, isPending, isError } = useAllBags()
   const [q, setQ] = useState('')
+  const countries = useCountryIndex()
 
   // One row per coffee: its latest bag (bags come latest first).
   const coffees = useMemo(() => {
@@ -19,10 +21,10 @@ export function PickCoffeeAgainPage() {
     return (bags ?? []).filter((bag) => {
       if (seen.has(bag.coffee_id!)) return false
       seen.add(bag.coffee_id!)
-      const text = normalizeName([bag.name, bag.roaster_name, bag.origin_country, bag.origin_region, bag.farm].join(' '))
+      const text = normalizeName([bag.name, bag.roaster_name, countryNames(bag.origin_countries, countries), bag.origin_region, bag.farm].join(' '))
       return words.every((w) => text.includes(w))
     })
-  }, [bags, q])
+  }, [bags, q, countries])
 
   return (
     <section className="mx-auto flex max-w-md flex-col gap-4">

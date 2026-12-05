@@ -9,9 +9,10 @@ import { TagInput } from '@/components/TagInput'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { CountryPicker } from '@/features/countries/CountryPicker'
 import { useFindOrCreateRoaster, useRoasters } from '@/features/roasters/api'
 import type { ProcessedPhoto } from '@/lib/image'
-import { ORIGIN_COUNTRIES, PROCESS_LABELS, ROAST_LABELS } from '@/lib/labels'
+import { PROCESS_LABELS, ROAST_LABELS } from '@/lib/labels'
 import { useFlavorTagSuggestions } from '@/features/tags/api'
 import type { BagFields } from './api'
 import { bagFormSchema, valuesToFields, type BagFormValues } from './bagFormValues'
@@ -85,15 +86,15 @@ export function BagForm({ defaultValues, storedPhotoPath, submitLabel, bag, onSu
         />
       </Field>
 
+      <Field label="País de origen" htmlFor="originCountries">
+        <Controller
+          control={control}
+          name="originCountries"
+          render={({ field }) => <CountryPicker id="originCountries" value={field.value} onChange={field.onChange} />}
+        />
+      </Field>
+
       <div className="grid grid-cols-2 gap-3">
-        <Field label="País de origen" htmlFor="originCountry">
-          <Input id="originCountry" list="origin-countries" autoComplete="off" {...register('originCountry')} />
-          <datalist id="origin-countries">
-            {ORIGIN_COUNTRIES.map((c) => (
-              <option key={c} value={c} />
-            ))}
-          </datalist>
-        </Field>
         <Field label="Región" htmlFor="originRegion">
           <Input id="originRegion" autoComplete="off" {...register('originRegion')} />
         </Field>

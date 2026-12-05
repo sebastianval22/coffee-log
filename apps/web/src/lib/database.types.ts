@@ -37,7 +37,7 @@ export type Database = {
           name: string;
           notes: string | null;
           opened_at: string;
-          origin_country: string | null;
+          origin_countries: string[];
           origin_region: string | null;
           photo_path: string;
           process: Database["public"]["Enums"]["process_t"] | null;
@@ -65,7 +65,7 @@ export type Database = {
           name: string;
           notes?: string | null;
           opened_at?: string;
-          origin_country?: string | null;
+          origin_countries?: string[];
           origin_region?: string | null;
           photo_path: string;
           process?: Database["public"]["Enums"]["process_t"] | null;
@@ -92,7 +92,7 @@ export type Database = {
           name?: string;
           notes?: string | null;
           opened_at?: string;
-          origin_country?: string | null;
+          origin_countries?: string[];
           origin_region?: string | null;
           photo_path?: string;
           process?: Database["public"]["Enums"]["process_t"] | null;
@@ -243,6 +243,28 @@ export type Database = {
         };
         Relationships: [];
       };
+      countries: {
+        Row: {
+          code: string;
+          coffee: boolean;
+          name: string;
+          numeric: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          coffee?: boolean;
+          name: string;
+          numeric: string;
+        };
+        Update: {
+          code?: string;
+          coffee?: boolean;
+          name?: string;
+          numeric?: string;
+        };
+        Relationships: [];
+      };
       cups: {
         Row: {
           bag_id: string;
@@ -349,7 +371,7 @@ export type Database = {
           name: string | null;
           notes: string | null;
           opened_at: string | null;
-          origin_country: string | null;
+          origin_countries: string[] | null;
           origin_region: string | null;
           photo_path: string | null;
           process: Database["public"]["Enums"]["process_t"] | null;
@@ -486,7 +508,7 @@ export type Database = {
           name: string | null;
           notes: string | null;
           opened_at: string | null;
-          origin_country: string | null;
+          origin_countries: string[] | null;
           origin_region: string | null;
           photo_path: string | null;
           process: Database["public"]["Enums"]["process_t"] | null;

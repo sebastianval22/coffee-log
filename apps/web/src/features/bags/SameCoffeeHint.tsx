@@ -24,9 +24,9 @@ type Props = {
 export function SameCoffeeHint({ form, ownBagId, ownCoffeeId }: Props) {
   const { data: bags } = useAllBags()
   const [dismissed, setDismissed] = useState<string[]>([])
-  const [coffeeId, name, roasterId, originCountry, originRegion, farm, process, varieties] = useWatch({
+  const [coffeeId, name, roasterId, originCountries, originRegion, farm, process, varieties] = useWatch({
     control: form.control,
-    name: ['coffeeId', 'name', 'roasterId', 'originCountry', 'originRegion', 'farm', 'process', 'varieties'],
+    name: ['coffeeId', 'name', 'roasterId', 'originCountries', 'originRegion', 'farm', 'process', 'varieties'],
   })
 
   const pastBags = useMemo(() => (bags ?? []).filter((b) => b.id !== ownBagId), [bags, ownBagId])
@@ -37,17 +37,17 @@ export function SameCoffeeHint({ form, ownBagId, ownCoffeeId }: Props) {
       openedAt: b.opened_at!,
       name: b.name,
       roasterId: b.roaster_id,
-      originCountry: b.origin_country,
+      originCountries: b.origin_countries,
       originRegion: b.origin_region,
       farm: b.farm,
       process: b.process,
       varieties: b.varieties,
     }))
-    const draft = { name, roasterId, originCountry, originRegion, farm, process, varieties }
+    const draft = { name, roasterId, originCountries, originRegion, farm, process, varieties }
     return findSameCoffee(draft, past, { exclude: ownCoffeeId })
       .filter((c) => !dismissed.includes(c.coffeeId))
       .map((c) => pastBags.find((b) => b.id === c.id)!)
-  }, [name, roasterId, originCountry, originRegion, farm, process, varieties, pastBags, ownCoffeeId, dismissed])
+  }, [name, roasterId, originCountries, originRegion, farm, process, varieties, pastBags, ownCoffeeId, dismissed])
 
   if (coffeeId) {
     const sameCoffee = pastBags.filter((b) => b.coffee_id === coffeeId)

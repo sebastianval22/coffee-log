@@ -7,6 +7,7 @@ import { RatingStars } from '@/components/RatingInput'
 import { StoredPhoto } from '@/components/StoredPhoto'
 import { Button } from '@/components/ui/button'
 import { useRoasterBags, type BagSummary } from '@/features/bags/api'
+import { countryNames, useCountryIndex } from '@/features/countries/api'
 import { errorMessage } from '@/lib/errors'
 import { formatDate, roundToHalf } from '@/lib/text'
 import { useDeleteRoaster, useRoaster, type RoasterSummary } from './api'
@@ -128,7 +129,8 @@ function CoffeeRow({ bags }: { bags: BagSummary[] }) {
   const latest = bags[0]
   const rated = bags.filter((b) => b.rating !== null)
   const rating = rated.length ? rated.reduce((sum, b) => sum + b.rating!, 0) / rated.length : null
-  const origin = [latest.origin_region, latest.origin_country].filter(Boolean).join(', ')
+  const countries = useCountryIndex()
+  const origin = [latest.origin_region, countryNames(latest.origin_countries, countries)].filter(Boolean).join(', ')
 
   return (
     <Link to={`/bags/${latest.id}`} className="flex items-center gap-3 p-3 active:bg-secondary">

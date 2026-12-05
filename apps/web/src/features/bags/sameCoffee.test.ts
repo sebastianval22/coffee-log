@@ -4,7 +4,7 @@ import { findSameCoffee, nameSimilarity, sameCoffeeScore, type CoffeeIdentity, t
 const blank: CoffeeIdentity = {
   name: null,
   roasterId: null,
-  originCountry: null,
+  originCountries: null,
   originRegion: null,
   farm: null,
   process: null,
@@ -33,14 +33,14 @@ describe('sameCoffeeScore', () => {
   })
 
   it('finds the same coffee written differently, by brand and origin', () => {
-    const past = { ...blank, name: 'Etiopía lavado', roasterId: 'r1', originCountry: 'Etiopía', originRegion: 'Yirgacheffe' }
-    const draft = { ...blank, name: 'Konga', roasterId: 'r1', originCountry: 'etiopia', originRegion: 'yirgacheffe' }
+    const past = { ...blank, name: 'Etiopía lavado', roasterId: 'r1', originCountries: ['ET'], originRegion: 'Yirgacheffe' }
+    const draft = { ...blank, name: 'Konga', roasterId: 'r1', originCountries: ['ET'], originRegion: 'yirgacheffe' }
     expect(sameCoffeeScore(draft, past)).not.toBeNull()
   })
 
   it('keeps two coffees of the same brand apart', () => {
-    const past = { ...blank, name: 'Colombia Huila', roasterId: 'r1', originCountry: 'Colombia' }
-    const draft = { ...blank, name: 'Etiopía Guji', roasterId: 'r1', originCountry: 'Etiopía' }
+    const past = { ...blank, name: 'Colombia Huila', roasterId: 'r1', originCountries: ['CO'] }
+    const draft = { ...blank, name: 'Etiopía Guji', roasterId: 'r1', originCountries: ['ET'] }
     expect(sameCoffeeScore(draft, past)).toBeNull()
   })
 

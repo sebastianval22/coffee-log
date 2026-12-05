@@ -4,7 +4,8 @@ import { normalizeName } from '@/lib/text'
 export type CoffeeIdentity = {
   name: string | null
   roasterId: string | null
-  originCountry: string | null
+  /** ISO codes. */
+  originCountries: string[] | null
   originRegion: string | null
   farm: string | null
   process: string | null
@@ -62,7 +63,7 @@ export function sameCoffeeScore(draft: CoffeeIdentity, past: CoffeeIdentity): nu
   if (draft.roasterId && past.roasterId && draft.roasterId !== past.roasterId) return null
 
   const details = [
-    compareText(draft.originCountry, past.originCountry),
+    compareList(draft.originCountries, past.originCountries),
     compareText(draft.originRegion, past.originRegion),
     compareText(draft.farm, past.farm),
     compareText(draft.process, past.process),
