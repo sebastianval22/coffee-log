@@ -320,6 +320,34 @@ export type Database = {
           },
         ];
       };
+      notes: {
+        Row: {
+          body: string;
+          created_at: string;
+          done_at: string | null;
+          id: string;
+          kind: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          done_at?: string | null;
+          id?: string;
+          kind?: string;
+          user_id?: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          done_at?: string | null;
+          id?: string;
+          kind?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       roasters: {
         Row: {
           city: string | null;
