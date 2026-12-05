@@ -36,6 +36,24 @@ async function uploadPhoto(path: string, photo: ProcessedPhoto): Promise<string>
   return path
 }
 
+/** Copies a stored photo (both sizes) to a new path, e.g. to reuse a bag's photo for its next bag. */
+async function copyPhoto(fromPath: string, toPath: string): Promise<string> {
+  const bucket = supabase.storage.from(BUCKET)
+  const results = await Promise.all([
+    bucket.copy(fromPath, toPath),
+    bucket.copy(variantPath(fromPath, 'thumb'), variantPath(toPath, 'thumb')),
+  ])
+  const failed = results.find((r) => r.error)
+  if (failed?.error) {
+    await deletePhoto(toPath).catch(() => {})
+    throw failed.error
+  }
+  return toPath
+}
+
+/** A photo for a new row: freshly picked, or a copy of one already stored. */
+export type NewPhoto = ProcessedPhoto | { copyOf: string }
+
 export async function deletePhoto(path: string) {
   const { error } = await supabase.storage
     .from(BUCKET)
@@ -49,14 +67,15 @@ export async function deletePhoto(path: string) {
  */
 export async function createWithPhoto(
   kind: PhotoKind,
-  photo: ProcessedPhoto,
+  photo: NewPhoto,
   insert: (id: string, photoPath: string) => PromiseLike<{ error: unknown }>,
 ): Promise<string> {
   const { data: auth } = await supabase.auth.getUser()
   if (!auth.user) throw new Error('Sesión expirada. Vuelve a iniciar sesión.')
 
   const id = crypto.randomUUID()
-  const path = await uploadPhoto(newPhotoPath(auth.user.id, kind, id), photo)
+  const target = newPhotoPath(auth.user.id, kind, id)
+  const path = 'copyOf' in photo ? await copyPhoto(photo.copyOf, target) : await uploadPhoto(target, photo)
   const { error } = await insert(id, path)
   if (error) {
     await deletePhoto(path).catch(() => {})

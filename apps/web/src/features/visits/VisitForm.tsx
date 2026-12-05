@@ -118,7 +118,7 @@ export function VisitForm({ defaultValues, storedPhotoPath, submitLabel, onSubmi
         <Field label="Nombre del café" htmlFor="coffeeName">
           <Input id="coffeeName" autoComplete="off" {...register('coffeeName')} />
         </Field>
-        <Field label="Tostador" htmlFor="roaster">
+        <Field label="Marca" htmlFor="roaster">
           <Controller
             control={control}
             name="roasterId"
@@ -129,8 +129,8 @@ export function VisitForm({ defaultValues, storedPhotoPath, submitLabel, onSubmi
                 value={field.value}
                 onChange={field.onChange}
                 onCreate={(name) => findOrCreateRoaster.mutateAsync(name)}
-                placeholder="Elegir o crear tostador"
-                searchPlaceholder="Buscar tostador…"
+                placeholder="Elegir o crear marca"
+                searchPlaceholder="Buscar marca…"
               />
             )}
           />

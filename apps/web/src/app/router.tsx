@@ -5,7 +5,10 @@ import { BagDetailPage } from '@/features/bags/BagDetailPage'
 import { BagsPage } from '@/features/bags/BagsPage'
 import { EditBagPage } from '@/features/bags/EditBagPage'
 import { NewBagPage } from '@/features/bags/NewBagPage'
+import { PickCoffeeAgainPage } from '@/features/bags/PickCoffeeAgainPage'
 import { HomePage } from '@/features/home/HomePage'
+import { BrandDetailPage } from '@/features/roasters/BrandDetailPage'
+import { BrandsPage } from '@/features/roasters/BrandsPage'
 import { SettingsPage } from '@/features/settings/SettingsPage'
 import { EditVisitPage } from '@/features/visits/EditVisitPage'
 import { NewVisitPage } from '@/features/visits/NewVisitPage'
@@ -25,6 +28,8 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <HomePage /> },
           { path: 'bags', element: <BagsPage /> },
+          { path: 'bags/brands', element: <BrandsPage /> },
+          { path: 'bags/brands/:id', element: <BrandDetailPage /> },
           { path: 'bags/:id', element: <BagDetailPage /> },
           { path: 'bags/:id/edit', element: <EditBagPage /> },
           { path: 'visits', element: <VisitsPage /> },
@@ -33,6 +38,7 @@ export const router = createBrowserRouter([
           { path: 'settings', element: <SettingsPage /> },
           { path: 'new', element: <NewEntryPage /> },
           { path: 'new/bag', element: <NewBagPage /> },
+          { path: 'new/again', element: <PickCoffeeAgainPage /> },
           { path: 'new/visit', element: <NewVisitPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
