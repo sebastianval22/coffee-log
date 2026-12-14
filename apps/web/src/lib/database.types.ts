@@ -604,7 +604,15 @@ export type Database = {
         | "cappuccino"
         | "flat_white"
         | "cortado"
-        | "other";
+        | "other"
+        | "americano"
+        | "macchiato"
+        | "mocha"
+        | "ristretto"
+        | "pour_over"
+        | "kalita"
+        | "siphon"
+        | "clever";
       process_t: "washed" | "natural" | "honey" | "anaerobic" | "wet_hulled" | "other";
       roast_t: "light" | "medium_light" | "medium" | "medium_dark" | "dark";
     };
@@ -739,6 +747,14 @@ export const Constants = {
         "flat_white",
         "cortado",
         "other",
+        "americano",
+        "macchiato",
+        "mocha",
+        "ristretto",
+        "pour_over",
+        "kalita",
+        "siphon",
+        "clever",
       ],
       process_t: ["washed", "natural", "honey", "anaerobic", "wet_hulled", "other"],
       roast_t: ["light", "medium_light", "medium", "medium_dark", "dark"],

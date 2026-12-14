@@ -14,7 +14,7 @@ import { useFindOrCreateRoaster, useRoasters } from '@/features/roasters/api'
 import { LocationField } from '@/features/map/LocationField'
 import { useFlavorTagSuggestions } from '@/features/tags/api'
 import type { ProcessedPhoto } from '@/lib/image'
-import { METHOD_LABELS, ORIGIN_COUNTRIES, PROCESS_LABELS } from '@/lib/labels'
+import { CAFE_DRINK_LABELS, ORIGIN_COUNTRIES, PROCESS_LABELS, withCurrent } from '@/lib/labels'
 import type { VisitFields } from './api'
 import { valuesToFields, visitFormSchema, type VisitFormValues } from './visitFormValues'
 
@@ -92,7 +92,7 @@ export function VisitForm({ defaultValues, storedPhotoPath, submitLabel, autoLoc
 
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Qué tomaste" htmlFor="drink" error={errors.drink?.message}>
-          <NativeSelect id="drink" options={METHOD_LABELS} {...register('drink')} />
+          <NativeSelect id="drink" options={withCurrent(CAFE_DRINK_LABELS, defaultValues.drink)} {...register('drink')} />
         </Field>
         <Field label="Cuándo" htmlFor="visitedAt" error={errors.visitedAt?.message}>
           <Input id="visitedAt" type="datetime-local" {...register('visitedAt')} />
