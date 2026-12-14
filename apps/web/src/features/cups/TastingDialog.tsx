@@ -20,7 +20,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { useFlavorTagSuggestions } from '@/features/tags/api'
 import type { Enums } from '@/lib/database.types'
 import { errorMessage } from '@/lib/errors'
-import { METHOD_LABELS } from '@/lib/labels'
+import { BREW_METHOD_LABELS, withCurrent } from '@/lib/labels'
 import { blankToNull, toLocalInputValue } from '@/lib/text'
 import { useCreateTasting, useUpdateCup, type Cup, type CupFields } from './api'
 
@@ -104,7 +104,7 @@ function TastingForm({ bagId, cup, onDone }: { bagId: string; cup?: Cup; onDone:
           <Input id="drunkAt" type="datetime-local" {...register('drunkAt')} />
         </Field>
         <Field label="Método" htmlFor="method">
-          <NativeSelect id="method" options={METHOD_LABELS} {...register('method')} />
+          <NativeSelect id="method" options={withCurrent(BREW_METHOD_LABELS, cup?.method)} {...register('method')} />
         </Field>
       </div>
       <Field label="Rating">

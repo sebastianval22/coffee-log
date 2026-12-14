@@ -19,20 +19,69 @@ export const ROAST_LABELS: Record<Enums<'roast_t'>, string> = {
   dark: 'Oscura',
 }
 
-export const METHOD_LABELS: Record<Enums<'method_t'>, string> = {
+type Method = Enums<'method_t'>
+
+/** Every drink or method, for showing a saved value anywhere in the app. */
+export const METHOD_LABELS: Record<Method, string> = {
   espresso: 'Espresso',
+  ristretto: 'Ristretto',
+  americano: 'Americano',
+  cortado: 'Cortado',
+  macchiato: 'Macchiato',
+  cappuccino: 'Cappuccino',
+  latte: 'Latte',
+  flat_white: 'Flat white',
+  mocha: 'Mocha',
+  pour_over: 'Filtrado',
   v60: 'V60',
   chemex: 'Chemex',
+  kalita: 'Kalita',
+  clever: 'Clever',
   aeropress: 'AeroPress',
   french_press: 'Prensa francesa',
-  moka: 'Moka',
-  cold_brew: 'Cold brew',
+  moka: 'Moka italiana',
+  siphon: 'Sifón',
   filter_machine: 'Cafetera de filtro',
-  latte: 'Latte',
-  cappuccino: 'Cappuccino',
-  flat_white: 'Flat white',
-  cortado: 'Cortado',
+  cold_brew: 'Cold brew',
   other: 'Otro',
+}
+
+/** What you'd order at a café: the options for "Qué tomaste" on a visit. */
+export const CAFE_DRINK_LABELS: Partial<Record<Method, string>> = {
+  espresso: 'Espresso',
+  ristretto: 'Ristretto',
+  americano: 'Americano',
+  cortado: 'Cortado',
+  macchiato: 'Macchiato',
+  cappuccino: 'Cappuccino',
+  latte: 'Latte',
+  flat_white: 'Flat white',
+  mocha: 'Mocha',
+  pour_over: 'Filtrado (V60, Chemex…)',
+  cold_brew: 'Cold brew',
+  other: 'Otro',
+}
+
+/** How you brew a bag at home: the options for "Método" on a cup. */
+export const BREW_METHOD_LABELS: Partial<Record<Method, string>> = {
+  espresso: 'Máquina espresso',
+  v60: 'V60',
+  chemex: 'Chemex',
+  kalita: 'Kalita',
+  clever: 'Clever',
+  aeropress: 'AeroPress',
+  french_press: 'Prensa francesa',
+  moka: 'Moka italiana',
+  siphon: 'Sifón',
+  filter_machine: 'Cafetera de filtro',
+  cold_brew: 'Cold brew',
+  other: 'Otro',
+}
+
+/** The options plus the value already saved, so editing an older entry never loses it. */
+export function withCurrent(options: Partial<Record<Method, string>>, current: string | null | undefined) {
+  if (!current || current in options) return options as Record<string, string>
+  return { ...options, [current]: METHOD_LABELS[current as Method] ?? current } as Record<string, string>
 }
 
 /** Suggestions for origin fields, so the same country is always spelled the same way. */
